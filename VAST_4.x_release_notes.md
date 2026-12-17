@@ -19,6 +19,12 @@ This release brings the VAST 4.4 specification and original XSD into the same `I
 
 See the [SIMID implementation note](VAST_4.4.1_SIMID_implementation_note.md) for sandboxed player loading, compatibility guidance, and the semantic validation rule.
 
+### Known limitations
+
+The 4.4.1 XSD can accept empty `InLine` and `Wrapper` elements, missing required children, and repeated children that the specification allows only once. See [issue #58](https://github.com/InteractiveAdvertisingBureau/VAST/issues/58).
+
+After XSD validation, validators should check child counts separately against the [VAST 4.4 specification](VAST_4.4_spec.md). For example, each `InLine` and `Wrapper` requires exactly one `AdSystem` and at least one `Impression`, and each `Wrapper` requires exactly one `VASTAdTagURI`.
+
 ## VAST 4.4
 
 **Publication Date:** July 17, 2026
