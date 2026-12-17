@@ -100,7 +100,7 @@ traffickers based on individual publisher requirements and does not require stan
 The anticipated sequence of ad requests from the Video Player in the user's browser is shown in the simplified diagram
 below:
 
-![Figure/context from original PDF page 7](assets/page_07_figure_context.png)
+![Figure/context from original PDF page 7](images/page_07_figure_context.png)
 
 1. A publisher's system (e.g. ad server, client-side video player, or other mechanism) makes an ad request to the Secondary Ad Server. The ad tag to the Secondary Ad Server may be present within a playlist, hard-coded into the player environment, returned from the ad server as a redirect, or otherwise derived. If retrieved from a Primary Ad Server, the request to the Secondary Ad Server will generally not immediately track an impression since the IAB guideline for video impression requires tracking post-buffering.
 2. The Secondary Ad Server can either respond with a Wrapper XML pointing to another Secondary Ad Sever or respond with a VAST-formatted XML document describing the ad to be shown. Both the Wrapper XML and the VAST XML are described later in this document. It will be up to the Publisher to determine business rules about the maximum number of jumps between Secondary Ad Servers that are allowed in order to optimize user experience. With each chained Secondary Ad Server the overall size of data transferred and latency will increase, so many publishers may wish to restrict the number of redirects to 2 or fewer. Optionally, the Video Player can validate business rules around the XML response and choose whether or not to display the returned ad. For example, if the player only accepts 15 second video slots and the Secondary Ad Server returns a 30 second spot, it can be thrown away and an error report generated. As discussed later in this document, ad servers may choose to adopt tagging conventions in order to reduce the likelihood of such errors.
@@ -169,7 +169,7 @@ Some clarification and description about the XML response:
 
 XML summary for VAST ad server response:
 
-![Figure/context from original PDF page 7](assets/vast_xml_schema_table_seamless.png)
+![Figure/context from original PDF page 7](images/VAST_xml_schema_table_seamless.png)
 
 ## Click Tracking
 The video asset only allows a single primary click through URI with optional additional custom click-throughs. As such, each Secondary Ad Server can provide its own URI for click tracking and these URIs can be requested by the player as any other tracking URI.

@@ -79,7 +79,7 @@
     - [3.8.1 Duration](#duration)
     - [3.8.2 AdParameters](#adparameters)
   - [3.9 MediaFiles](#mediafiles)
-    - [3.9.1 MediaFile](#mediafile)
+    - [3.9.1 MediaFile](#mediafile-element)
     - [3.9.2 Mezzanine](#mezzanine)
     - [3.9.3 InteractiveCreativeFile](#interactivecreativefile)
     - [3.9.4 ClosedCaptionFiles](#closedcaptionfiles)
@@ -108,7 +108,7 @@
   - [3.14 Tracking Event Elements](#trackingeventelements)
     - [3.14.1 Tracking Event Descriptions](#trackingeventdesc)
     - [3.14.2 TrackingEvents](#trackingevents)
-    - [3.14.3 Tracking](#tracking)
+    - [3.14.3 Tracking](#tracking-event-uri)
   - [3.15 Creative Resource Files for Non-Video and Non-Audio Creative](#nonaudiononvideo)
     - [3.15.1 StaticResource](#staticresource)
     - [3.15.2 IFrameResource](#iframeresource)
@@ -117,8 +117,8 @@
   - [3.17 Verification](#verification)
     - [3.17.1 JavaScript Resource](#javascriptresource)
     - [3.17.2 ExecutableResource](#executableresource)
-    - [3.17.3 TrackingEvents](#trackingevents)
-    - [3.17.4 Tracking](#tracking)
+    - [3.17.3 TrackingEvents](#verification-tracking-events)
+    - [3.17.4 Tracking](#verification-tracking-uri)
     - [3.17.5 VerificationParameters](#verificationparameters)
   - [3.18 Extensions](#extensions) 
     - [3.18.1 Extension](#extension)
@@ -1408,7 +1408,7 @@ The components of the `<MediaFiles>` elements:
 *required 
 **required in ad-stitched video executions
 
-### 3.9.1 MediaFile <a name="mediafile"></a>
+### 3.9.1 MediaFile <a name="mediafile-element"></a>
 
 In VAST 4.x `<MediaFile>` should only be used to contain the video or audio file for a Linear ad. In particular, three ready-to-serve files should be included, each of a quality level for high, medium, or low. A ready-to-serve video/audio file is a media that is transcoded to a level of quality that can be transferred over an internet connection within a reasonable time for viewing. Each ready-to-serve file must be of the same MIME type and, if different MIME types files are made available for the ad, three ready-to-serve files should represent each MIME type separately. 
 
@@ -1979,7 +1979,7 @@ The `<TrackingEvents>` element is available for Linear, NonLinear, and Companion
 | Bounded | 0-1 |
 | Sub-elements | Tracking |
 
-#### 3.14.3 Tracking <a name="tracking"></a>
+#### 3.14.3 Tracking <a name="tracking-event-uri"></a>
 
 Each `<Tracking>` element is used to define a single event to be tracked. Multiple tracking elements may be used to define multiple events to be tracked, but may also be used to track events of the same type for multiple parties. When using the progress event, an offset attribute for linear ads can be used to notify the ad server when the ad's progress has reached the identified percentage or time value indicated. When percentages are used, the progress event can offer tracking that represent the quartile events (firstQuartile, midpoint, thirdQuartile, and complete). 
 
@@ -2144,7 +2144,7 @@ A reference to a non-JavaScript or custom-integration resource intended for coll
 *required 
 **while optional, if neither `JavascriptResource` or `ExecutableResource` are executed, the player must trigger the `verificationNotExecuted` tracking events with reason code 2
 
-#### 3.17.3 TrackingEvents <a name="trackingevents"></a>
+#### 3.17.3 TrackingEvents <a name="verification-tracking-events"></a>
 
 The verification vendor may provide URIs for tracking events relating to the execution of their code during the ad session. The player must trigger the request of these URIs in the scenarios listed in section 3.17.4. 
 
@@ -2156,7 +2156,7 @@ The verification vendor may provide URIs for tracking events relating to the exe
 | Bounded | 0-1 |
 | Sub-elements | Tracking |
 
-#### 3.17.4 Tracking <a name="tracking"></a>
+#### 3.17.4 Tracking <a name="verification-tracking-uri"></a>
 
 Each `<Tracking>` element is used to define a single event to be tracked by the verification vendor. Multiple tracking elements may be used to define multiple events to be tracked, but may also be used to track events of the same type for multiple parties. One event type is currently supported: 
 - verificationNotExecuted: The player did not or was not able to execute the provided verification code 

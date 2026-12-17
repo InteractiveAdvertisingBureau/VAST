@@ -6,17 +6,14 @@ This document summarizes specification and XML schema changes across the VAST 4.
 
 **Publication Date:** TBD
 
-VAST 4.4.1 is a maintenance update to the VAST 4.4 XML schema. The VAST 4.4 specification itself is unchanged.
+The [VAST 4.4.1 candidate XSD](VAST_4.4.1_schema.xsd) is a maintenance update to the [published VAST 4.4 XSD](VAST_4.4_schema.xsd). Both schemas validate responses declaring VAST version `4.4`. The VAST 4.4 specification itself is unchanged.
 
 ### XML Schema Updates
 
-- Updated the shared `InteractiveCreativeFile` model used by both Linear and NonLinear creatives.
-- Added support for an `HTMLResource` child within `InteractiveCreativeFile` to allow directly embedded SIMID HTML.
-- Preserved existing support for URI and inline `data:` URI representations of interactive creative content.
-- Clarified that `HTMLResource` is an alternative representation of the interactive creative content and should not be supplied together with URI text in the same `InteractiveCreativeFile`.
-- Did not add `IFrameResource` or `StaticResource` as children of `InteractiveCreativeFile`; remote interactive HTML continues to be represented by the URI value of `InteractiveCreativeFile`.
-- Maintained the same shared `InteractiveCreativeFile` type for both Linear and NonLinear creatives so the SIMID delivery model remains consistent between the two.
-- Additional schema corrections and clarifications may be included before publication.
+- Added one optional `HTMLResource` child to the shared Linear and NonLinear `InteractiveCreativeFile` type for inline SIMID HTML. Existing URL and inline `data:` URI forms remain supported.
+- A SIMID `InteractiveCreativeFile` must have exactly one non-empty payload form. The XSD checks structure and child count. Semantic validators must reject missing, empty, and conflicting payloads.
+
+See the [SIMID implementation note](VAST_4.4.1_SIMID_implementation_note.md) for sandboxed player loading, compatibility guidance, and the semantic validation rule.
 
 ## VAST 4.4
 
@@ -59,14 +56,14 @@ VAST 4.3 was a comparatively small update and did not introduce XML structural c
 ### XML schema note
 
 - VAST 4.3 did not add or remove XML elements or attributes requiring a schema-level structural change from VAST 4.2.
-- A version-labeled `vast_4.3.xsd` may therefore be intentionally aligned with `vast_4.2.xsd` and used together with the VAST 4.3 specification text.
+- Use the [VAST 4.2 XSD](VAST_4.2_schema.xsd) for structural validation along with the [VAST 4.3 specification](VAST_4.3_spec.md).
 - Normative VAST 4.3 behavior that is not expressible in XSD, including inline `data:` URI guidance for `InteractiveCreativeFile`, is defined by the specification text.
 
 ## VAST 4.2
 
 **Updated for compliance with the VAST 4.2 specification:** August 1, 2019
 
-For schema-level comparison, diff `vast_4.1.xsd` and `vast_4.2.xsd`.
+See the [VAST 4.2 specification (PDF)](VAST_4.2_spec.pdf). For schema-level comparison, diff the [VAST 4.1 XSD](VAST_4.1_schema.xsd) and [VAST 4.2 XSD](VAST_4.2_schema.xsd).
 
 - Added support for multiple `UniversalAdId` elements.
 - Changed `Creative_Base_type` from `xs:all` to `xs:sequence` to allow multiple `UniversalAdId` values.
@@ -78,7 +75,7 @@ For schema-level comparison, diff `vast_4.1.xsd` and `vast_4.2.xsd`.
 
 **Updated to align with the VAST 4.1 specification:** 2018
 
-For schema-level comparison, diff `vast_4.1.xsd` and the final VAST 4.0 schema (`vast4.xsd`).
+See the [VAST 4.1 specification (PDF)](VAST_4.1_spec.pdf). For schema-level comparison, diff the [VAST 4.1 XSD](VAST_4.1_schema.xsd) and [VAST 4.0 XSD](VAST_4.0_schema.xsd).
 
 - Deprecated VPAID-related features.
 - Removed Flash references and support.
@@ -94,7 +91,7 @@ For schema-level comparison, diff `vast_4.1.xsd` and the final VAST 4.0 schema (
 
 ## VAST 4.0 Schema Maintenance Releases
 
-The following point releases reflect schema maintenance and corrections made after the initial VAST 4.0 XSD publication.
+The following point releases reflect schema maintenance and corrections made after the initial VAST 4.0 XSD publication. See the [VAST 4.0 specification (PDF)](VAST_4.0_spec.pdf).
 
 ### VAST 4.0.7
 

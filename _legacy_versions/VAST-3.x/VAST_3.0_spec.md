@@ -74,7 +74,7 @@ The incredible growth of online video has been accompanied by a steep rise in vi
 
 The following diagram explains the relationship between these guidelines and the video ad serving process.
 
-![Figure/context from original PDF page 7](assets/page_07_figure_context.png)
+![Figure/context from original PDF page 7](images/page_07_figure_context.png)
 
 ## Updates in VAST 3.0
 VAST has been widely adopted in the industry, but certain limitations foster messy work-arounds to meet the needs of the industry. Updates in VAST 3.0 were designed to provide support for emerging practices in video advertising, along with variable compliance formats that companies can choose to support while remaining compliant with VAST 3.0 guidelines.
@@ -121,7 +121,7 @@ In general, the ad-serving process supported by VAST involves the video player r
 
 When ads are served directly from a publisher's system to the video player, the VAST ad-serving process is as follows:
 
-![Figure/context from original PDF page 9](assets/page_09_figure_context.png)
+![Figure/context from original PDF page 9](images/page_09_figure_context.png)
 
 1. <b>VAST Request:</b> The video player makes a call to the ad server for a VAST response.
 2. <b>VAST Inline Response:</b> The ad server responds with a VAST Inline response that contains all the media files and tracking URIs required to display and track the ad.
@@ -131,7 +131,7 @@ In the scenario just described, only one ad server is involved. This commonly ha
 
 The diagram below illustrates the process for serving ads when a secondary ad server is involved:
 
-![Figure/context from original PDF page 10](assets/page_10_figure_context.png)
+![Figure/context from original PDF page 10](images/page_10_figure_context.png)
 
 1. <b>VAST Request:</b> The video player sends a request to the primary ad server.
 2. <b>VAST Redirect:</b> During campaign set up, the advertising party (possibly an agency or network) sends a VAST Wrapper response identifying resources from a secondary ad server. The following example provides an excerpt of a VAST Wrapper response:
@@ -160,7 +160,7 @@ In-stream video ads may be a video that plays before, after or in the middle of 
 
 Some Linear and NonLinear Ad types are described in further detail below:
 
-![Figure/context from original PDF page 11](assets/page_11_figure_context.png)
+![Figure/context from original PDF page 11](images/page_11_figure_context.png)
 
 #### 1.2.1 Linear Ads
 Linear ads are typically served as video, but may also include static images, that play for a set duration at linear points along the timeline of the content video. They may play before the content video starts (pre-roll), at a break during the content video (mid-roll), or after the content video (post-roll).
@@ -178,7 +178,7 @@ Using other technologies, such as VPAID, the Ad may be interactive and capable o
 #### 1.2.4 Ad Pods
 New in VAST 3.0 is the support for Ad Pods, the delivery of a set of sequential Linear ads. The figure below represents an Ad Pod with three ads that play sequentially before the content video. Ad Pods can play before, during a break in, or after the content video plays and function like a TV commercial break with multiple ad spots. Placement of an ad pod is outside the scope of VAST 3.0 but may be positioned either by video player programming or by using VMAP to specify ad breaks. See section 3.1 for information about VMAP.
 
-![Figure/context from original PDF page 12](assets/page_12_figure_context.png)
+![Figure/context from original PDF page 12](images/page_12_figure_context.png)
 
 ### 1.3 What VAST is Not
 This document describes functional VAST schema format requirements and expectations for compliance. The following details are NOT covered in this document.
@@ -326,7 +326,7 @@ In VAST, an &lt;Ad&gt; element contains all of the information necessary for the
 
 A VAST response may offer multiple ads. A single &lt;Ad&gt; element is most common, and represents the case where only a single ad is to be displayed by the video player. Before VAST 3.0, only the single ad case was considered in developing guidelines. Now, two other responses are possible. The following diagram illustrates how the &lt;Ad&gt; element may be represented in a VAST response.
 
-![Figure/context from original PDF page 17](assets/page_17_figure_context.png)
+![Figure/context from original PDF page 17](images/page_17_figure_context.png)
 
 Introduced in VAST 3.0 is the sequence attribute for Ads. The sequence attribute, represented in the two diagrams on the right in the figure above, enables ad servers to serve multiple ads as an Ad Pod to be played in sequence as indicated by sequence values.
 
@@ -346,7 +346,7 @@ Two attributes are available for the &lt;Ad&gt; element:
 ##### 2.2.2.2 Ad Structure
 Each &lt;Ad&gt; contains a single &lt;InLine&gt; element or &lt;Wrapper&gt; element (but never both) as illustrated in the following diagram.
 
-![Figure/context from original PDF page 18](assets/page_18_figure_context.png)
+![Figure/context from original PDF page 18](images/page_18_figure_context.png)
 
 #### 2.2.3 The &lt;Wrapper&gt; Element
 The &lt;Wrapper&gt; element contains a URI reference to a vendor ad server (often called a third party ad server). The destination ad server either provides the ad files within a VAST &lt;InLine&gt; ad element or may provide a secondary Wrapper ad, pointing to yet another ad server. Eventually, the final ad server in the ad supply chain must contain all the necessary files needed to display the ad. See section 2.4.1 for more details on Wrapper ads.
@@ -364,7 +364,7 @@ Contained directly within the &lt;InLine&gt; element are the following required 
 
 Thus far, the VAST response structure can be represented as follows:
 
-![Figure/context from original PDF page 19](assets/page_19_figure_context.png)
+![Figure/context from original PDF page 19](images/page_19_figure_context.png)
 
 ##### 2.2.4.2 Optional InLine Elements
 The following may also be contained within the &lt;InLine&gt; element, but these elements are optional:
@@ -520,7 +520,7 @@ The &lt;InLine&gt; element in a VAST response contains one or more &lt;Impressio
 then an &lt;Impression&gt; element must be included for each impression resource, each with a unique
 URI.
 
-![Figure/context from original PDF page 23](assets/page_23_figure_context.png)
+![Figure/context from original PDF page 23](images/page_23_figure_context.png)
 
 VAST URIs and any other free text fields that might contain potentially dangerous characters should be wrapped in a CDATA block as demonstrated in the following example:
 ```xml
@@ -559,7 +559,7 @@ Each nested &lt;Creative&gt; element contains one of: &lt;Linear&gt;, &lt;NonLin
 
 The following diagram represents a &lt;Creatives&gt; element that contains a Linear Ad with complimentary Companion ads.
 
-![Figure/context from original PDF page 25](assets/page_25_figure_context.png)
+![Figure/context from original PDF page 25](images/page_25_figure_context.png)
 
 The &lt;Creative&gt; element may contain a sequence attribute that identifies the numerical order in which each creative should display. For example, an Ad may wish to play a Linear creative followed by a NonLinear creative. Values for the sequence attribute in this case would be 1 for the Linear creative and 2 for the NonLinear creative. Sequential display of creative in the absence of sequence values is at the video player's discretion.
 
@@ -707,14 +707,14 @@ The most common type of video advertisement trafficked in the industry is a "lin
 
 The VAST response structure that represents a Linear Ad is represented in the diagram below.
 
-![Figure/context from original PDF page 28](assets/page_28_figure_context.png)
+![Figure/context from original PDF page 28](images/page_28_figure_context.png)
 
 ##### 2.3.1.1 Linear Elements
 A &lt;Linear&gt; element has two required child elements, the &lt;Duration&gt; and the &lt;MediaFiles&gt; element. Additionally four optional child elements are offered: &lt;VideoClicks&gt;, &lt;AdParameters&gt;,&lt;TrackingEvents&gt;, and &lt;Icons&gt;.
 
 The following diagram represents the elements that fall directly under the &lt;Linear&gt; element. Elements outlined in red are required.
 
-![Figure/context from original PDF page 29](assets/page_29_figure_context.png)
+![Figure/context from original PDF page 29](images/page_29_figure_context.png)
 
 ##### 2.3.1.2 The &lt;Duration&gt; Element
 The ad duration of a Linear creative is expressed in the &lt;Duration&gt; element. Duration is expressed in the "HH:MM:SS.mmm" format (.mmm represents milliseconds and is optional). For example, a 30 second video is represented as follows:
@@ -777,7 +777,7 @@ For best results, static images used in Linear Ad spots should be transcoded as 
 ##### 2.3.1.6 The Optional &lt;VideoClicks&gt; Element
 A &lt;Linear&gt; element may optionally contain a &lt;VideoClicks&gt; element, which is used to specify what the video player should do if the user clicks directly within the video player frame while the ad is being displayed. If a &lt;VideoClicks&gt; element is provided, it must contain a single child &lt;ClickThrough&gt; element, and optionally contain one or more child &lt;ClickTracking&gt; and &lt;CustomClick&gt; elements. The structure for the &lt;VideoClicks&gt; element and its nested elements is represented in the diagram below.
 
-![Figure/context from original PDF page 31](assets/page_31_figure_context.png)
+![Figure/context from original PDF page 31](images/page_31_figure_context.png)
 
 The &lt;ClickThrough&gt; element is used to provide a clickthrough for the media file if the media file cannot provide its own. The clickthrough URI provided is for the video player to open in a new web browser window when the user clicks the ad. The URI typically redirects the user to a page on the Advertiser's site.
 
@@ -976,7 +976,7 @@ The VAST response for a Linear Ad with Companions contains both a &lt;Linear&gt;
 Unlike &lt;Linear&gt; and &lt;NonLinear&gt; elements, the &lt;CompanionAds&gt; element may contain one or more Companion ads, each Companion within its own &lt;Companion&gt; element.
 
 The following diagram illustrates the structure of a VAST InLine Ad containing Linear and CompanionAds creative.
-![Figure/context from original PDF page 38](assets/page_38_figure_context.png)
+![Figure/context from original PDF page 38](images/page_38_figure_context.png)
 
 Each &lt;Companion&gt; element must specify at least one resource file that may be one of:
 &lt;StaticResource&gt;, &lt;IFrameResource&gt; or &lt;HTMLResource&gt;. The resource used identifies the format of the creative file and provides a CDATA-wrapped URI to the file.
@@ -995,7 +995,7 @@ VAST 3.0 allows for multiple resource files in one &lt;Companion&gt; element. Th
 
 The following diagram illustrates a &lt;Companion&gt; element with two resource files. The video player should display the Companion creative using the most appropriate resource file provided.
 
-![Figure/context from original PDF page 39](assets/page_39_figure_context.png)
+![Figure/context from original PDF page 39](images/page_39_figure_context.png)
 
 |||
 |---|---|
@@ -1072,7 +1072,7 @@ Advertisers and publishers can use the adSlotID attribute to match Companion cre
 ##### 2.3.3.7 Tracking Details
 A &lt;Companion&gt; element may contain the &lt;TrackingEvents&gt;, &lt;CompanionClickThrough&gt; or &lt;CompanionClickTracking&gt; elements, as represented in the following diagram.
 
-![Figure/context from original PDF page 41](assets/page_41_figure_context.png)
+![Figure/context from original PDF page 41](images/page_41_figure_context.png)
 
 The &lt;TrackingEvents&gt; element may contain one or more &lt;Tracking&gt; elements, but the only event available for tracking under each Companion is the creativeView event. The creativeView event tracks whether the Companion creative was viewed. This view does not count as an impression because impressions are only counted for the Ad and the Companion is only one part of the Ad.
 
@@ -1091,7 +1091,7 @@ As with all tracking events that are implemented, the video player must send a r
 #### 2.3.4 NonLinear Ad Format
 Unlike the Linear Ad, the NonLinear Ad (also called an "overlay") does not interrupt the video content; it is displayed while the video content is playing, usually along the bottom of the video content display area. One or more &lt;NonLinear&gt; ads may be included within a &lt;NonLinearAds&gt; element. The structure of a NonLinear Ad is illustrated in the following diagram:
 
-![Figure/context from original PDF page 42](assets/page_42_figure_context.png)
+![Figure/context from original PDF page 42](images/page_42_figure_context.png)
 
 ##### 2.3.4.1 NonLinear Resource Elements
 Each &lt;NonLinear&gt; element may have one or more resource elements that may be one of: 
@@ -1211,7 +1211,7 @@ A pod of ads is described by a single VAST response with multiple &lt;Ad&gt; ele
 
 The following diagram represents the structure of a VAST response with three sequential ads considered part of an Ad Pod and one stand-alone Ad. The diagram also illustrates how the last Ad in a Pod may contain a NonLinear creative in addition to the Linear creative.
 
-![Figure/context from original PDF page 47](assets/page_47_figure_context.png)
+![Figure/context from original PDF page 47](images/page_47_figure_context.png)
 
 A Pod of ads is intended to be played in sequence and in its entirety. In this format, a VAST response can contain only one Ad Pod. Stand-alone ads can be considered part of an "ad buffet" from which a video player can choose as many or as few ads as needed in a given circumstance. Stand-alone ads may be provided as a secondary choice when the Ad Pod cannot play or when a particular Ad in the Pod cannot play. When an Ad Pod follows a Wrapper, attributes can be used to managed which ads should be played and are described in section 2.4.1.2
 
@@ -1260,7 +1260,7 @@ A VAST Wrapper is used to redirect the video player to a secondary location for 
 
 The structure of a Wrapper Ad is illustrated in the diagram below. Dotted lines show optional elements.
 
-![Figure/context from original PDF page 49](assets/page_49_figure_context.png)
+![Figure/context from original PDF page 49](images/page_49_figure_context.png)
 
 Directly under the &lt;Wrapper&gt; element are three required elements:
 
@@ -1306,7 +1306,7 @@ The most important difference between a Wrapper Linear creative and an Inline on
 
 A Linear creative in a VAST Wrapper is structured as illustrated in the following diagram:
 
-![Figure/context from original PDF page 51](assets/page_51_figure_context-1.png)
+![Figure/context from original PDF page 51](images/page_51_figure_context-1.png)
 
 |||
 |---|---|
@@ -1324,7 +1324,7 @@ optional &lt;NonLinear&gt; and &lt;TrackingEvents&gt; elements may be included.
 
 Each &lt;NonLinear&gt; Wrapper element may be structured for tracking purposes, used for tracking the Inline NonLinear response served subsequent to the Wrapper. The &lt;NonLinearAds&gt; element for a Wrapper may be structured as illustrated in the following diagram.
 
-![Figure/context from original PDF page 51](assets/page_51_figure_context-2.png)
+![Figure/context from original PDF page 51](images/page_51_figure_context-2.png)
 
 In the Wrapper, the &lt;NonLinearClickthrough&gt; element is not included because opening a specified Webpage can only be done in the Inline response. The &lt;NonLinearClickTracking&gt; element in the Wrapper is used to track clickthrough activity from the Inline NonLinear creative. See section 2.2.5.2 for details about when to use the clickthrough and click-tracking elements.
 
@@ -1339,7 +1339,7 @@ Unlike Linear and NonLinear creative, Companion creative can be served directly 
 
 The structure for a Companion in a Wrapper response that is used for tracking purposes is illustrated in the following diagram.
 
-![Figure/context from original PDF page 52](assets/page_52_figure_context.png)
+![Figure/context from original PDF page 52](images/page_52_figure_context.png)
 
 An Inline Companion clickthrough can be tracked in the Wrapper using the &lt;CompanionClickTracking&gt; element. See section 2.2.5.2 for details about when to use the clickthrough and click-tracking elements.
 
@@ -1460,7 +1460,7 @@ VAST 3.0 introduces the &lt;Icons&gt; element, which is offered under the &lt;Li
 
 The following diagram illustrates the general process for how the &lt;Icons&gt; element is represented in a VAST response.
 
-![Figure/context from original PDF page 57](assets/page_57_figure_context.png)
+![Figure/context from original PDF page 57](images/page_57_figure_context.png)
 
 The Icon Provider Server represented in this diagram may be the same server that serves the VAST response but more commonly, is a vendor that serves the icon from its own systems.
 
@@ -1498,7 +1498,7 @@ The &lt;Icons&gt; element is a container for one or more &lt;Icon&gt; elements. 
 
 The following diagram illustrates the structure of the &lt;Icon&gt; element. Dashed connector lines represent optional elements.
 
-![Figure/context from original PDF page 59](assets/page_59_figure_context.png)
+![Figure/context from original PDF page 59](images/page_59_figure_context.png)
 
 ##### 2.4.3.5 Icon Clicks and Tracking
 One common goal of programs that use video ad icons is to provide consumers with information. This information can be built into the resource file implemented for the icon, or an additional URI can be provided that opens a page when the user clicks the icon. The &lt;Icon&gt; element includes an optional &lt;IconClicks&gt; element used to load an informational page in a new window as well as track when users clicked the ad.
@@ -1693,7 +1693,7 @@ The intent of this section is to provide guidance to video player and ad server 
 
 ## 6 Human Readable VAST XML Schema
 
-![Figure/context from original PDF page 10](assets/vast_xml_schema_table_seamless.png)
+![Figure/context from original PDF page 10](images/VAST_xml_schema_table_seamless.png)
 
 *Either one of listed elements is required or the requirement for the element is dependent on whether a parent element is used. In the case of Inline creative, at least one element of either Linear, NonLinearAds, or CompanionAds is required.
 

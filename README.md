@@ -16,39 +16,43 @@ VAST 2.0 and VAST 3.0 materials remain available in this repository to support e
 
 | Version | Specification | XML Schema | Summary |
 | --- | --- | --- | --- |
-| VAST 4.4 | [`vast_4.4_spec.md`](vast_4.4_spec.md) | [`schemas/vast_4.4.xsd`](schemas/vast_4.4.xsd) | Adds native support for the CTV Ad Portfolio NonLinear content model and related updates. |
-| VAST 4.3 | [`vast_4.3_spec.md`](vast_4.3_spec.md) | [`schemas/vast_4.3.xsd`](schemas/vast_4.3.xsd) | Updates macro management, continuous-play signaling, and inline data URI support for interactive creative files. |
-| VAST 4.2 | [`vast_4.2_spec.md`](vast_4.2_spec.md) | [`schemas/vast_4.2.xsd`](schemas/vast_4.2.xsd) | Adds support for SIMID and additional interactive-ad and ad-break functionality. |
-| VAST 4.1 | [`vast_4.1_spec.md`](vast_4.1_spec.md) | [`schemas/vast_4.1.xsd`](schemas/vast_4.1.xsd) | Adds Open Measurement-oriented verification, audio support, VAST ad requests, updated macros, and SSAI improvements. |
-| VAST 4.0 | [`vast_4.0_spec.md`](vast_4.0_spec.md) | [`schemas/vast_4.0.xsd`](schemas/vast_4.0.xsd) | Establishes the VAST 4 architecture, including mezzanine files, Universal Ad ID, verification support, and improved SSAI workflows. |
+| VAST 4.4 | [`VAST_4.4_spec.md`](VAST_4.4_spec.md) | [Published XSD](VAST_4.4_schema.xsd) | Adds native support for the CTV Ad Portfolio NonLinear content model and related updates. |
+| VAST 4.3 | [`VAST_4.3_spec.md`](VAST_4.3_spec.md) | [VAST 4.2 XSD](VAST_4.2_schema.xsd) | Updates macro management, continuous-play signaling, and inline data URI support for interactive creative files. |
+| VAST 4.2 | [Published PDF](VAST_4.2_spec.pdf) | [XSD](VAST_4.2_schema.xsd) | Adds support for SIMID and additional interactive-ad and ad-break functionality. |
+| VAST 4.1 | [Published PDF](VAST_4.1_spec.pdf) | [XSD](VAST_4.1_schema.xsd) | Adds Open Measurement-oriented verification, audio support, VAST ad requests, updated macros, and SSAI improvements. |
+| VAST 4.0 | [Published PDF](VAST_4.0_spec.pdf) | [XSD](VAST_4.0_schema.xsd) | Establishes the VAST 4 architecture, including mezzanine files, Universal Ad ID, verification support, and improved SSAI workflows. |
 
 > VAST specifications contain normative requirements that cannot always be expressed by an XML Schema. Successful XSD validation alone does not establish complete VAST compliance.
 
-## Repository Structure
+The VAST 4.4 specification and XML schema were published on July 17, 2026. The [VAST 4.4.1 candidate XSD](VAST_4.4.1_schema.xsd) is a pending schema-only maintenance update. See the [VAST 4.x release notes](VAST_4.x_release_notes.md#vast-441).
 
-### `/vast4macros`
+## XML Schema Path Migration
 
-The maintained VAST macro registry.
+Paths are relative to the repository root. Update validator and download configurations that use a former path to use the corresponding current path.
 
-The macro registry is managed separately from individual VAST specification releases so that approved macros can be introduced without requiring publication of a new VAST version.
+| Schema | Former master path | Earlier development path | Current path |
+| --- | --- | --- | --- |
+| VAST 2.0.1 | `vast_2.0.1.xsd` | `_legacy_versions/VAST-2.x/vast_2.0.1_schema.xsd` | [`_legacy_versions/VAST-2.x/VAST_2.0.1_schema.xsd`](_legacy_versions/VAST-2.x/VAST_2.0.1_schema.xsd) |
+| VAST 3.0 | `vast3_draft.xsd` | `_legacy_versions/VAST-3.x/vast_3.0_schema.xsd` | [`_legacy_versions/VAST-3.x/VAST_3.0_schema.xsd`](_legacy_versions/VAST-3.x/VAST_3.0_schema.xsd) |
+| VAST 4.0 | `vast4.xsd` | `vast_4.0_schema.xsd` | [`VAST_4.0_schema.xsd`](VAST_4.0_schema.xsd) |
+| VAST 4.1 | `vast_4.1.xsd` | `vast_4.1_schema.xsd` | [`VAST_4.1_schema.xsd`](VAST_4.1_schema.xsd) |
+| VAST 4.2 | `vast_4.2.xsd` | `vast_4.2_schema.xsd` | [`VAST_4.2_schema.xsd`](VAST_4.2_schema.xsd) |
+| VAST 4.4 | `vast_4.4.xsd` | — | [`VAST_4.4_schema.xsd`](VAST_4.4_schema.xsd) |
+| VAST 4.4.1 candidate | — | `vast_4.4_schema.xsd` | [`VAST_4.4.1_schema.xsd`](VAST_4.4.1_schema.xsd) |
 
-See [`vast4macros/README.md`](vast4macros/README.md).
+The former `schemas/vast_4.3.xsd` was a placeholder. For VAST 4.3, use the [VAST 4.2 XSD](VAST_4.2_schema.xsd) for structural validation and the [VAST 4.3 specification](VAST_4.3_spec.md) for version-specific requirements.
 
-### Legacy Versions
+## Legacy Versions
 
-VAST 2.0 and VAST 3.0 specifications, schemas, supporting images, and related compatibility resources are retained under the repository's `_legacy_versions` directories.
-
-These resources support existing implementations and historical reference. IAB Tech Lab recommends the latest supported VAST 4.x version for new integrations.
+The [VAST 2.x archive](_legacy_versions/VAST-2.x/README.md) and [VAST 3.x archive](_legacy_versions/VAST-3.x/README.md) contain historical specifications, schemas, supporting images, and compatibility extensions.
 
 ## VAST 4.x Macros
 
-The current VAST macro registry is maintained separately from the versioned specification documents:
-
-[`vast4macros/vast4-macros-latest.html`](vast4macros/vast4-macros-latest.html)
-
-This allows approved macros to evolve independently of the VAST specification release cycle.
+The [VAST 4.x macro registry](VAST_4.x_macros.md) is maintained independently of the versioned specifications so approved macros can be added between releases.
 
 ## CTV Ad Portfolio
+
+The [VAST CTV Addendum 2024](VAST_CTV_Addendum_2024.md) provides compatibility guidance and extensions for VAST 2 and 3 and points to existing VAST 4 solutions.
 
 The CTV Ad Portfolio expands VAST support for Connected TV ad experiences including Pause, Screensaver, Overlay, Squeezeback, and In-Scene ads.
 
