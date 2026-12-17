@@ -4,7 +4,7 @@ This document summarizes specification and XML schema changes across the VAST 4.
 
 ## VAST 4.4.1
 
-**Publication Date:** TBD
+**Publication Date:** December 17, 2026
 
 The [VAST 4.4.1 candidate XSD](VAST_4.4.1_schema.xsd) is a maintenance update to the [published VAST 4.4 XSD](VAST_4.4_schema.xsd). Both schemas validate responses declaring VAST version `4.4`. The VAST 4.4 specification itself is unchanged.
 
