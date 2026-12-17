@@ -2,7 +2,11 @@
 
 The IAB Tech Lab Video Ad Serving Template (VAST) is an XML-based standard for communicating video related ad creative, tracking, verification, interactivity, and related metadata between ad-serving systems and media players.
 
-This repository is the primary source for IAB Tech Lab VAST specifications, XML schemas, maintained extensions, VAST macros, and legacy VAST version resources.
+## Repository consolidation
+
+The original VAST 4.4 release was split across two IAB Tech Lab GitHub repositories. The specification was published as [`4.4.md` in `VAST4.x` on `main`](https://github.com/InteractiveAdvertisingBureau/VAST4.x/blob/65b39904c35fd074f9027e3c8cdd6c2b5fcc8aee/4.4.md), and the XML schema was published as [`vast_4.4.xsd` in `VAST` on `master`](https://github.com/InteractiveAdvertisingBureau/VAST/blob/6278a15edee880634653c6a07438d6b2351cb16c/vast_4.4.xsd).
+
+The December 17, 2026 consolidation brings both artifacts together in this `InteractiveAdvertisingBureau/VAST` repository as the [VAST 4.4 specification](VAST_4.4_spec.md) and the [original VAST 4.4 XSD](VAST_4.4_schema.xsd). This is also the maintained location for the 4.4.1 schema update, the VAST 4.x macro registry, the CTV Addendum, and the VAST 2.x and 3.x archives. See the [schema path migration table](#xml-schema-path-migration) for updated paths.
 
 ## Recommended Version
 
@@ -50,7 +54,7 @@ The [VAST 2.x archive](_legacy_versions/VAST-2.x/README.md) and [VAST 3.x archiv
 
 The [VAST 4.x macro registry](VAST_4.x_macros.md) is maintained independently of the versioned specifications so approved macros can be added between releases.
 
-## CTV Ad Portfolio
+## CTV Addendum & Ad Portfolio
 
 The [VAST CTV Addendum 2024](VAST_CTV_Addendum_2024.md) provides compatibility guidance and extensions for VAST 2 and 3 and points to existing VAST 4 solutions.
 

@@ -8,6 +8,10 @@ This document summarizes specification and XML schema changes across the VAST 4.
 
 The [VAST 4.4.1 candidate XSD](VAST_4.4.1_schema.xsd) is a maintenance update to the [published VAST 4.4 XSD](VAST_4.4_schema.xsd). Both schemas validate responses declaring VAST version `4.4`. The VAST 4.4 specification itself is unchanged.
 
+### Repository consolidation
+
+This release brings the VAST 4.4 specification and original XSD into the same `InteractiveAdvertisingBureau/VAST` repository alongside the separate 4.4.1 XSD. The consolidation also puts the historical VAST versions, macro registry, and CTV Addendum in one maintained location. See the [README](README.md#repository-consolidation) for the original publication locations and the [schema path migration table](README.md#xml-schema-path-migration) for current filenames.
+
 ### XML Schema Updates
 
 - Added one optional `HTMLResource` child to the shared Linear and NonLinear `InteractiveCreativeFile` type for inline SIMID HTML. Existing URL and inline `data:` URI forms remain supported.
@@ -18,6 +22,8 @@ See the [SIMID implementation note](VAST_4.4.1_SIMID_implementation_note.md) for
 ## VAST 4.4
 
 **Publication Date:** July 17, 2026
+
+The specification and schema shipped through separate GitHub repositories. The [original specification](https://github.com/InteractiveAdvertisingBureau/VAST4.x/blob/65b39904c35fd074f9027e3c8cdd6c2b5fcc8aee/4.4.md) was published in `InteractiveAdvertisingBureau/VAST4.x` on `main`. The [original schema](https://github.com/InteractiveAdvertisingBureau/VAST/blob/6278a15edee880634653c6a07438d6b2351cb16c/vast_4.4.xsd) was published in `InteractiveAdvertisingBureau/VAST` on `master`. In the consolidated repository, use the [VAST 4.4 specification](VAST_4.4_spec.md) and [VAST 4.4 XSD](VAST_4.4_schema.xsd). The local XSD preserves the original published file byte for byte.
 
 VAST 4.4 expands VAST support for the IAB Tech Lab CTV Ad Portfolio and modernizes the `NonLinearAds` content model for Connected TV ad experiences.
 
